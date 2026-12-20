@@ -1,0 +1,11 @@
+{
+  "name": "anxin-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website Ăn Xin Online (anxin.online) — Chọn món ăn, tự sinh mã QR MoMo điền sẵn số tiền & lời nhắn",
+  "scripts": {
+    "build": "node scripts/build-env.js",
+    "dev": "node scripts/dev.js",
+    "start": "node scripts/dev.js"
+  }
+}

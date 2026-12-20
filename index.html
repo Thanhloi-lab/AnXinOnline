@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ăn Xin Online — Mời tôi một bữa qua QR MoMo | anxin.online</title>
+  <meta
+    name="description"
+    content="Chọn món ăn bạn muốn mời và quét mã QR MoMo đã điền sẵn số tiền & lời nhắn cực nhanh tại anxin.online!"
+  />
+  <meta property="og:title" content="Ăn Xin Online — Mời tôi một bữa qua QR MoMo" />
+  <meta
+    property="og:description"
+    content="Thực đơn cứu đói chính chủ: từ trà đá 5k đến tôm hùm 500k. Chọn món là có ngay QR MoMo điền sẵn số tiền & lời nhắn!"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://anxin.online/" />
+  <meta name="theme-color" content="#A50064" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Ăn Xin Online Trang chủ">
+        <img class="brand__logo" src="assets/favicon.svg" alt="Logo Ăn Xin Online" width="38" height="38" />
+        <span class="brand__text">
+          <span class="brand__name" id="header-brand-name">Ăn Xin Online</span>
+          <span class="brand__domain" id="header-domain">anxin.online</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <button id="btn-random-dish" class="btn btn--soft btn--sm" type="button">
+          🎲 <span class="hide-sm">Chọn hộ 1 món</span>
+        </button>
+        <button id="btn-header-tray" class="btn btn--primary btn--sm" type="button" hidden>
+          🍽️ Mâm (<span id="header-tray-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <div class="hero__pill">
+              <span class="hero__pill-dot" aria-hidden="true"></span>
+              <span id="hero-status">Đang hơi đói bụng 🍜</span>
+            </div>
+            <h1 class="hero__title" id="hero-headline">
+              Nuôi tôi một bữa — chọn món bạn thích, quét MoMo là xong!
+            </h1>
+            <p class="hero__bio" id="hero-bio"></p>
+            <div class="hero__cta">
+              <a href="#thuc-don" class="btn btn--primary">🍜 Xem thực đơn ngay</a>
+              <button id="hero-random-btn" class="btn btn--soft" type="button">🎲 Tung xúc xắc chọn món</button>
+            </div>
+          </div>
+
+          <aside class="owner-box" aria-label="Thông tin chủ quán">
+            <div class="owner-box__top">
+              <div class="owner-avatar" id="owner-avatar">🥺</div>
+              <div>
+                <div class="owner-meta__name" id="owner-name">Chủ quán Ăn Xin Online</div>
+                <div class="owner-meta__role" id="owner-role">Đam mê đồ ăn ngon</div>
+              </div>
+            </div>
+
+            <div class="owner-stats">
+              <div class="stat-chip">
+                <span class="stat-chip__val" id="stat-dish-count">12</span>
+                <span class="stat-chip__label">Món ngon</span>
+              </div>
+              <div class="stat-chip">
+                <span class="stat-chip__val">3 giây</span>
+                <span class="stat-chip__label">Quét là xong</span>
+              </div>
+              <div class="stat-chip">
+                <span class="stat-chip__val" id="stat-mode-label">MoMo QR</span>
+                <span class="stat-chip__label">Đúng giá món</span>
+              </div>
+            </div>
+
+            <div class="owner-momo-badge">
+              <span>Ví nhận: <strong id="owner-momo-preview">MoMo · VietQR</strong></span>
+              <button id="btn-copy-owner-phone" class="copy-mini" type="button">Copy SĐT</button>
+              <span id="owner-vietqr-pill" class="vietqr-pill" hidden>MoMo &amp; Bank</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thực đơn món ăn -->
+    <section class="menu-section" id="thuc-don">
+      <div class="container">
+        <div class="toolbar">
+          <div id="category-pills" class="category-pills" role="tablist" aria-label="Danh mục món ăn"></div>
+
+          <div class="toolbar__right">
+            <div class="search-box">
+              <span class="search-box__icon" aria-hidden="true">🔍</span>
+              <input
+                id="search-input"
+                class="search-box__input"
+                type="search"
+                placeholder="Tìm phở, trà sữa, bánh mì..."
+                aria-label="Tìm kiếm món ăn"
+              />
+            </div>
+
+            <select id="sort-select" class="sort-select" aria-label="Sắp xếp theo giá">
+              <option value="default">Mặc định</option>
+              <option value="price-asc">Giá: Thấp → Cao</option>
+              <option value="price-desc">Giá: Cao → Thấp</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="food-grid" class="food-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Thanh nổi chọn nhiều món (chỉ hiện khi khách bấm "+ Ghép mâm") -->
+  <div id="tray-bar" class="tray-bar" hidden>
+    <div class="container tray-bar__inner">
+      <div class="tray-bar__info">
+        <span class="tray-bar__badge" id="tray-count-pill">0 món</span>
+        <div>
+          <div class="tray-bar__title" id="tray-items-summary">Mâm đang chọn</div>
+          <div class="tray-bar__total">Tổng tiền tự tính: <strong id="tray-total-amount">0đ</strong></div>
+        </div>
+      </div>
+      <div class="tray-bar__actions">
+        <button id="btn-clear-tray" class="btn btn--ghost btn--sm" type="button">Xóa</button>
+        <button id="btn-checkout-tray" class="btn btn--primary btn--sm" type="button">
+          Tạo QR MoMo →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <strong id="footer-brand">Ăn Xin Online</strong> · <span id="footer-tagline">Quỹ cứu đói chính chủ</span>
+      </div>
+      <div class="footer-links">
+        <a href="#thuc-don">🍜 Thực đơn</a>
+        <a href="#top">↑ Lên đầu trang</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Tạo QR MoMo (Số tiền tính hoàn toàn theo món & option đã chọn) -->
+  <div id="qr-modal-backdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-dish-title">
+      <div class="modal__header">
+        <div class="modal__dish-head">
+          <div id="modal-thumb-wrap" class="modal__thumb">🍜</div>
+          <div>
+            <h2 id="modal-dish-title" class="modal__title">Phở bò tái chín</h2>
+            <p id="modal-dish-subtitle" class="modal__subtitle">Quét mã QR MoMo bên cạnh để mời món</p>
+          </div>
+        </div>
+        <button id="modal-close-btn" class="modal__close" type="button" aria-label="Đóng cửa sổ">✕</button>
+      </div>
+
+      <div class="modal__body">
+        <!-- Cột trái: Chọn option món ăn / số lượng / lời nhắn -->
+        <div class="form-stack">
+          <!-- CHẾ ĐỘ 1 MÓN: Chọn option + số lượng -->
+          <div id="single-dish-controls" class="form-stack">
+            <div class="field" id="variant-field" hidden>
+              <label>
+                <span>Chọn loại / phần món</span>
+                <span class="field__hint">Số tiền tự cập nhật theo lựa chọn</span>
+              </label>
+              <div id="variant-options" class="variant-grid"></div>
+            </div>
+
+            <div class="field">
+              <label>
+                <span>Số phần muốn mời</span>
+                <span class="field__hint" id="unit-price-hint">60.000đ / phần</span>
+              </label>
+              <div class="qty-row">
+                <div class="stepper">
+                  <button id="qty-minus" class="stepper__btn" type="button" aria-label="Giảm số phần">−</button>
+                  <span id="qty-value" class="stepper__val">1</span>
+                  <button id="qty-plus" class="stepper__btn" type="button" aria-label="Tăng số phần">+</button>
+                </div>
+                <div class="quick-chips" id="qty-chips">
+                  <button class="chip" type="button" data-qty="1">x1</button>
+                  <button class="chip" type="button" data-qty="2">x2</button>
+                  <button class="chip" type="button" data-qty="3">x3</button>
+                  <button class="chip" type="button" data-qty="5">x5</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CHẾ ĐỘ GHÉP NHIỀU MÓN (MÂM COMBO) -->
+          <div id="tray-items-controls" class="field" hidden>
+            <label>
+              <span>Các món trong mâm bạn chọn</span>
+              <span class="field__hint">Tự động cộng tổng vào QR</span>
+            </label>
+            <div id="modal-tray-list" class="tray-modal-list"></div>
+          </div>
+
+          <!-- Tóm tắt số tiền cố định theo option đã chọn (Read-only) -->
+          <div class="total-locked-box">
+            <div>
+              <div class="total-locked-box__label">Tổng tiền theo lựa chọn món</div>
+              <div class="total-locked-box__detail" id="total-breakdown-text">1 × Tô tái chín</div>
+            </div>
+            <div class="total-locked-box__price" id="total-locked-price">60.000đ</div>
+          </div>
+
+          <div class="field">
+            <label for="input-sender">
+              <span>Tên / Biệt danh của bạn</span>
+              <span class="field__hint">Tùy chọn</span>
+            </label>
+            <input
+              id="input-sender"
+              class="input"
+              type="text"
+              maxlength="28"
+              placeholder="Ví dụ: Anh Tuấn, Em Linh, Fan cứng..."
+            />
+          </div>
+
+          <div class="field">
+            <label for="input-message">
+              <span>Lời nhắn khi quét QR</span>
+              <span class="field__hint" id="msg-char-count">0/50</span>
+            </label>
+            <textarea
+              id="input-message"
+              class="textarea"
+              maxlength="80"
+              placeholder="Nhập lời nhắn gửi chủ web..."
+            ></textarea>
+          </div>
+
+          <div class="receiver-card">
+            <div class="receiver-card__row">
+              <span class="receiver-card__label">Người nhận</span>
+              <span class="receiver-card__value" id="modal-receiver-name">NGUYEN VAN A</span>
+            </div>
+            <div class="receiver-card__row">
+              <span class="receiver-card__label" id="modal-receiver-account-label">SĐT MoMo</span>
+              <span class="receiver-card__value">
+                <span id="modal-receiver-phone" style="font-family: var(--font-mono);">MoMo · VietQR</span>
+                <button id="btn-copy-phone" class="copy-mini" type="button">Copy</button>
+              </span>
+            </div>
+            <div class="receiver-card__row">
+              <span class="receiver-card__label">Nội dung CK</span>
+              <span class="receiver-card__value">
+                <button id="btn-copy-msg" class="copy-mini" type="button">📋 Copy lời nhắn</button>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột phải: Mã QR MoMo trực tiếp -->
+        <div class="qr-panel">
+          <div id="qr-mode-switch" class="mode-switch" hidden>
+            <button id="mode-btn-vietqr" class="mode-switch__btn" type="button" data-mode="vietqr">
+              🏦 QR Đa năng (MoMo + Bank)
+            </button>
+            <button id="mode-btn-momo" class="mode-switch__btn" type="button" data-mode="momo_native">
+              💜 MoMo (theo SĐT)
+            </button>
+          </div>
+
+          <div id="qr-mode-note" class="qr-mode-note">
+            Mở app MoMo → Quét mã (tự điền sẵn số tiền & lời nhắn)
+          </div>
+
+          <div class="qr-stage">
+            <canvas id="qr-canvas" width="280" height="280" aria-label="Mã QR thanh toán MoMo"></canvas>
+          </div>
+
+          <div class="qr-summary">
+            <div id="qr-amount-display" class="qr-summary__amount">60.000đ</div>
+            <div id="qr-message-display" class="qr-summary__msg">AnXin: Moi 1 to pho bo tai chin</div>
+          </div>
+
+          <div id="thanks-box" class="thanks-box" role="status"></div>
+
+          <div class="qr-actions">
+            <button id="btn-download-qr" class="btn btn--soft btn--sm" type="button">
+              ⬇️ Tải ảnh QR
+            </button>
+            <a id="btn-open-momo" class="btn btn--primary btn--sm" href="#" target="_blank" rel="noopener noreferrer">
+              📱 Mở app MoMo
+            </a>
+            <button id="btn-celebrate" class="btn btn--success qr-actions__full" type="button">
+              🎉 Tôi đã quét mời xong!
+            </button>
+          </div>
+
+          <details class="qr-payload-debug">
+            <summary>Xem chuỗi dữ liệu QR (kiểm tra kỹ thuật)</summary>
+            <code id="qr-raw-preview"></code>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast & Confetti -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Nạp biến môi trường từ .env (env-config.js) trước config.js -->
+  <script src="env-config.js"></script>
+  <script src="js/vendor/qrcode.min.js"></script>
+  <script src="config.js"></script>
+  <script src="js/qr-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

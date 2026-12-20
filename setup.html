@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cài đặt nhanh QR MoMo — anxin.online</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="assets/favicon.svg" alt="Logo Ăn Xin Online" width="38" height="38" />
+        <span class="brand__text">
+          <span class="brand__name">Cài đặt QR MoMo</span>
+          <span class="brand__domain">anxin.online/setup</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn--soft btn--sm" href="index.html">← Về trang thực đơn</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="setup-grid">
+      <!-- Cột trái: Nạp ảnh QR & Nhập thông tin -->
+      <section class="panel">
+        <h2>1. Tải ảnh QR từ app MoMo (tùy chọn — khuyên dùng)</h2>
+        <p class="lead">
+          Mở app MoMo → <strong>Nhận tiền</strong> → lưu ảnh mã QR đa năng rồi thả vào đây.
+          Ảnh được giải mã <strong>100% trên trình duyệt của bạn</strong>, không gửi lên bất kỳ máy chủ nào.
+        </p>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Chọn hoặc kéo thả ảnh mã QR MoMo">
+          <div class="dropzone__icon">📷</div>
+          <strong>Bấm để chọn ảnh QR MoMo hoặc kéo thả vào đây</strong>
+          <div style="font-size: 13px; color: var(--ink-muted); margin-top: 4px;">
+            Hỗ trợ PNG, JPG, WebP (ảnh chụp màn hình hoặc ảnh lưu từ MoMo / app ngân hàng)
+          </div>
+          <input id="qr-file-input" type="file" accept="image/*" hidden />
+        </div>
+
+        <div id="decode-status" class="status-box"></div>
+
+        <hr style="border: 0; border-top: 1px dashed var(--border); margin: 22px 0;" />
+
+        <h2>2. Thông tin ví MoMo của bạn</h2>
+        <p class="lead">
+          Điền SĐT và tên chủ ví để tạo <strong>QR MoMo theo SĐT</strong>. Nếu bước 1 đã giải mã được chuỗi
+          <code>000201...</code>, website sẽ tự kích hoạt thêm <strong>QR Đa năng (MoMo + Ngân hàng)</strong>!
+        </p>
+
+        <div class="form-stack">
+          <div class="field">
+            <label for="setup-phone">
+              <span>Số điện thoại đăng ký MoMo</span>
+              <span class="field__hint">Bắt buộc</span>
+            </label>
+            <input id="setup-phone" class="input" type="tel" placeholder="Ví dụ: 0912345678" />
+          </div>
+
+          <div class="field">
+            <label for="setup-name">
+              <span>Tên chủ ví MoMo</span>
+              <span class="field__hint">Nên viết HOA không dấu</span>
+            </label>
+            <input id="setup-name" class="input" type="text" placeholder="Ví dụ: NGUYEN VAN A" />
+          </div>
+
+          <div class="field">
+            <label for="setup-momo-link">
+              <span>Link me.momo.vn của bạn (nếu có)</span>
+              <span class="field__hint">Tùy chọn</span>
+            </label>
+            <input id="setup-momo-link" class="input" type="url" placeholder="https://me.momo.vn/ten_cua_ban" />
+          </div>
+
+          <div class="field">
+            <label for="setup-vietqr-base">
+              <span>Chuỗi QR Đa năng MoMo / VietQR (000201...)</span>
+              <span class="field__hint">Tự điền khi tải ảnh ở Bước 1</span>
+            </label>
+            <textarea
+              id="setup-vietqr-base"
+              class="textarea"
+              placeholder="00020101021138... (để trống nếu chỉ muốn dùng QR theo SĐT MoMo)"
+              style="font-family: var(--font-mono); font-size: 12px;"
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="setup-prefix">
+              <span>Tiền tố lời nhắn chuyển khoản</span>
+              <span class="field__hint">Ví dụ: AnXin</span>
+            </label>
+            <input id="setup-prefix" class="input" type="text" value="AnXin" maxlength="16" />
+          </div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px dashed var(--border); margin: 22px 0;" />
+
+        <h2>3. Copy nội dung dán vào file <code>.env</code></h2>
+        <p class="lead">
+          Dán đoạn bên dưới vào file <code>.env</code> ở thư mục gốc dự án (hoặc nhập vào mục
+          <strong>Environment Variables</strong> trên Cloudflare Pages / Vercel).
+          Sau đó chạy <code>npm run dev</code> (hoặc <code>npm run build</code> trước khi deploy tĩnh).
+        </p>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button id="btn-copy-config" class="btn btn--primary btn--sm" type="button">
+            📋 Copy cấu hình .env
+          </button>
+          <button id="btn-reset-demo" class="btn btn--ghost btn--sm" type="button">
+            ↺ Nạp lại từ .env hiện tại
+          </button>
+        </div>
+
+        <pre id="config-output" class="code-block"></pre>
+      </section>
+
+      <!-- Cột phải: Quét thử ngay trên điện thoại -->
+      <aside class="panel" style="position: sticky; top: 88px;">
+        <h2>Quét thử ngay bằng điện thoại 📱</h2>
+        <p class="lead">
+          Mở app MoMo (hoặc app ngân hàng nếu dùng QR Đa năng) và quét mã test bên dưới để kiểm tra xem
+          số tiền <strong>60.000đ</strong> & lời nhắn có tự động điền chuẩn xác chưa nhé!
+        </p>
+
+        <div class="qr-panel" style="box-shadow: none;">
+          <div id="test-mode-switch" class="mode-switch">
+            <button id="test-btn-vietqr" class="mode-switch__btn" type="button" data-mode="vietqr">
+              🏦 QR Đa năng
+            </button>
+            <button id="test-btn-momo" class="mode-switch__btn is-active" type="button" data-mode="momo_native">
+              💜 MoMo (SĐT)
+            </button>
+          </div>
+
+          <div id="test-mode-note" class="qr-mode-note">
+            Đang test QR MoMo theo SĐT (2|99|...)
+          </div>
+
+          <div class="qr-stage">
+            <canvas id="test-qr-canvas" width="240" height="240"></canvas>
+          </div>
+
+          <div class="qr-summary">
+            <div class="qr-summary__amount">60.000đ</div>
+            <div id="test-msg-preview" class="qr-summary__msg">AnXin: Moi 1 to pho bo tai chin</div>
+          </div>
+
+          <details class="qr-payload-debug" open>
+            <summary>Chuỗi QR sinh ra</summary>
+            <code id="test-raw-payload"></code>
+          </details>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="env-config.js"></script>
+  <script src="js/vendor/qrcode.min.js"></script>
+  <script src="js/vendor/jsQR.min.js"></script>
+  <script src="config.js"></script>
+  <script src="js/qr-engine.js"></script>
+  <script src="js/setup.js"></script>
+</body>
+</html>

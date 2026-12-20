@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D82D8B"/>
+      <stop offset="100%" stop-color="#A50064"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <!-- Steam lines -->
+  <path d="M23 18c0-3 3-3 3-6" fill="none" stroke="#FFE4F1" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M32 16c0-3 3-3 3-6" fill="none" stroke="#FFE4F1" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M41 18c0-3 3-3 3-6" fill="none" stroke="#FFE4F1" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Chopsticks -->
+  <line x1="16" y1="24" x2="50" y2="28" stroke="#FFD166" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="18" y1="29" x2="50" y2="29" stroke="#FFB703" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Bowl -->
+  <path d="M12 31h40c0 12.5-8.2 21-20 21S12 43.5 12 31z" fill="#FFFBF5"/>
+  <rect x="22" y="51" width="20" height="4" rx="2" fill="#FFE4F1"/>
+  <!-- Small heart on bowl -->
+  <path d="M32 45.5l-4.5-4.3a3.2 3.2 0 0 1 4.5-4.5 3.2 3.2 0 0 1 4.5 4.5z" fill="#D82D8B"/>
+</svg>
