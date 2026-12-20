@@ -27,10 +27,7 @@
   const cleanMomoPhone = QR.sanitizePhone(CFG.momo.phone);
   const hasPhone = Boolean(cleanMomoPhone);
   const hasMomoDirectLink = Boolean(hasPhone || String(CFG.momo.momoMeLink || "").trim());
-  const maskedVietQrAccount =
-    vietQrInfo.accountNumber && vietQrInfo.accountNumber.length >= 4
-      ? "*******" + vietQrInfo.accountNumber.slice(-3)
-      : "VietQR 247";
+  const vietQrChannelLabel = "MoMo · VietQR 24/7";
 
   function resolveInitialMode() {
     if (CFG.momo.defaultMode === "vietqr" && hasValidVietQr) return "vietqr";
@@ -258,9 +255,12 @@
       els.btnCopyOwnerPhone.hidden = false;
       if (els.ownerVietqrPill) els.ownerVietqrPill.hidden = true;
     } else if (hasValidVietQr) {
-      els.ownerMomoPreview.textContent = (m.accountName || "MoMo") + " · " + maskedVietQrAccount;
+      els.ownerMomoPreview.textContent = m.accountName || "MoMo";
       els.btnCopyOwnerPhone.hidden = true;
-      if (els.ownerVietqrPill) els.ownerVietqrPill.hidden = false;
+      if (els.ownerVietqrPill) {
+        els.ownerVietqrPill.textContent = "MoMo · VietQR";
+        els.ownerVietqrPill.hidden = false;
+      }
     } else {
       els.ownerMomoPreview.textContent = "Chưa cấu hình";
       els.btnCopyOwnerPhone.hidden = true;
@@ -280,8 +280,8 @@
       els.modalReceiverPhone.textContent = cleanMomoPhone;
       els.btnCopyPhone.hidden = false;
     } else if (hasValidVietQr) {
-      els.modalReceiverAccountLabel.textContent = "Ví nhận";
-      els.modalReceiverPhone.textContent = "MoMo · " + maskedVietQrAccount;
+      els.modalReceiverAccountLabel.textContent = "Kênh nhận";
+      els.modalReceiverPhone.textContent = vietQrChannelLabel;
       els.btnCopyPhone.hidden = true;
     } else {
       els.modalReceiverAccountLabel.textContent = "SĐT MoMo";
@@ -289,11 +289,11 @@
       els.btnCopyPhone.hidden = true;
     }
 
-    // Ẩn nút "Mở app MoMo" nếu chỉ cấu hình QR Đa năng (không dùng SĐT / me.momo.vn)
+    // Ẩn nút "Mở app MoMo" nếu chỉ cấu hình QR Đa năng (giữ kín SĐT)
     if (!hasMomoDirectLink) {
       els.btnOpenMomo.hidden = true;
       els.btnDownloadQr.classList.add("qr-actions__full");
-      els.btnDownloadQr.textContent = "⬇️ Tải ảnh QR (Quét từ thư viện trên MoMo / app Ngân hàng)";
+      els.btnDownloadQr.textContent = "⬇️ Tải ảnh QR về máy";
     } else {
       els.btnOpenMomo.hidden = false;
       els.btnDownloadQr.classList.remove("qr-actions__full");
@@ -633,7 +633,10 @@
 
     state.lastPayload = payload;
 
-    const canvasSize = window.innerWidth < 420 ? 226 : 256;
+    const canvasSize =
+      window.innerWidth < 480
+        ? Math.max(180, Math.min(240, window.innerWidth - 116))
+        : 256;
     QR.renderQrToCanvas(els.qrCanvas, payload, {
       size: canvasSize,
       quietZone: 3,
@@ -844,7 +847,7 @@
       formattedAmount: formatVnd(summary.amount),
       message: state.lastFormattedMessage,
       receiverName: CFG.momo.accountName,
-      phone: hasPhone ? cleanMomoPhone : "MoMo VietQR (" + maskedVietQrAccount + ")",
+      phone: hasPhone ? cleanMomoPhone : vietQrChannelLabel,
       modeLabel: modeLabel
     });
 
@@ -1060,6 +1063,13 @@
     });
     els.btnDownloadQr.addEventListener("click", downloadStyledQr);
     els.btnCelebrate.addEventListener("click", triggerCelebration);
+
+    let resizeTimer = null;
+    window.addEventListener("resize", function () {
+      if (!els.modalBackdrop.classList.contains("is-open")) return;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(updateQrDisplay, 120);
+    });
   }
 
   // Khởi chạy

@@ -328,9 +328,13 @@ a {
   padding: 32px;
   box-shadow: var(--shadow-md);
   display: grid;
-  grid-template-columns: 1.35fr 0.9fr;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
   gap: 28px;
   align-items: center;
+}
+
+.hero-card > * {
+  min-width: 0;
 }
 
 .hero-card::before {
@@ -475,6 +479,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
   background: #ffffff;
   border: 1px dashed #e7b5d3;
@@ -908,7 +913,8 @@ body.has-tray-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px 12px;
   background: linear-gradient(135deg, #fff5fa, #fff7ed);
   border: 1.5px solid #f0c2de;
   border-radius: 14px;
@@ -1061,6 +1067,7 @@ body.has-tray-bar {
   max-width: 860px;
   max-height: 92vh;
   overflow-y: auto;
+  overflow-x: hidden;
   background: var(--bg);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
@@ -1145,9 +1152,14 @@ body.has-tray-bar {
 .modal__body {
   padding: 22px;
   display: grid;
-  grid-template-columns: 1fr 1.05fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: 24px;
   align-items: start;
+}
+
+.modal__body > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Left side controls */
@@ -1155,12 +1167,19 @@ body.has-tray-bar {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
+}
+
+.field {
+  min-width: 0;
 }
 
 .field label {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 10px;
   font-size: 13px;
   font-weight: 700;
   color: var(--ink);
@@ -1329,6 +1348,8 @@ body.has-tray-bar {
 
 /* Right side QR Card */
 .qr-panel {
+  width: 100%;
+  min-width: 0;
   background: var(--surface);
   border: 1px solid #f2cbe1;
   border-radius: 20px;
@@ -1380,6 +1401,7 @@ body.has-tray-bar {
 
 .qr-stage {
   position: relative;
+  max-width: 100%;
   padding: 14px;
   background: #ffffff;
   border-radius: 20px;
@@ -1392,6 +1414,8 @@ body.has-tray-bar {
 
 .qr-stage canvas {
   display: block;
+  max-width: 100%;
+  height: auto !important;
   border-radius: 8px;
   image-rendering: pixelated;
 }
@@ -1423,8 +1447,14 @@ body.has-tray-bar {
 .qr-actions {
   width: 100%;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+}
+
+.qr-actions .btn {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
 }
 
 .qr-actions__full {
@@ -1523,6 +1553,8 @@ body.has-tray-bar {
   left: 50%;
   transform: translateX(-50%) translateY(20px);
   z-index: 200;
+  max-width: calc(100vw - 32px);
+  text-align: center;
   background: #1f1713;
   color: #ffffff;
   padding: 11px 18px;
@@ -1643,7 +1675,7 @@ body.has-tray-bar {
  * -------------------------------------------------------------------------- */
 @media (max-width: 960px) {
   .hero-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 24px;
   }
 
@@ -1652,13 +1684,14 @@ body.has-tray-bar {
   }
 
   .setup-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 740px) {
   .modal__body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
   }
 
   /* Đưa mã QR lên trước trên màn hình nhỏ để khách thấy ngay */
@@ -1672,8 +1705,26 @@ body.has-tray-bar {
 }
 
 @media (max-width: 560px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .hero {
+    padding: 20px 0 16px;
+  }
+
+  .hero-card {
+    padding: 18px;
+    gap: 20px;
+    border-radius: 20px;
+  }
+
+  .owner-box {
+    padding: 16px;
+  }
+
   .food-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
 
@@ -1687,18 +1738,82 @@ body.has-tray-bar {
 
   .search-box {
     flex: 1;
+    min-width: 0;
+  }
+
+  .modal-backdrop {
+    padding: 10px;
+    align-items: flex-end;
   }
 
   .modal {
-    max-height: 95vh;
+    max-height: 92dvh;
     border-radius: 20px;
   }
 
+  .modal__header {
+    padding: 12px 14px;
+  }
+
+  .modal__title {
+    font-size: 16.5px;
+  }
+
+  .modal__subtitle {
+    font-size: 12.5px;
+  }
+
   .modal__body {
-    padding: 16px;
+    padding: 14px;
+  }
+
+  .qr-panel {
+    padding: 14px;
+    gap: 12px;
+    border-radius: 16px;
+  }
+
+  .qr-stage {
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  .qr-summary__amount {
+    font-size: 23px;
   }
 
   .qr-actions {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tray-bar__inner {
+    gap: 10px;
+  }
+
+  .tray-bar__title {
+    max-width: 56vw;
+  }
+
+  .tray-bar__actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 380px) {
+  .variant-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .owner-stats {
+    gap: 6px;
+  }
+
+  .stat-chip {
+    padding: 8px 4px;
+  }
+
+  .stat-chip__val {
+    font-size: 13.5px;
   }
 }
