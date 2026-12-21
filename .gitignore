@@ -3,6 +3,12 @@
 .env.local
 .env.*.local
 
+# Chứng chỉ SSL & khóa bí mật
+cert/
+*.crt
+*.pem
+*.key
+
 # Dependencies & logs
 node_modules/
 npm-debug.log*
