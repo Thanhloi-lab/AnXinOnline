@@ -1,6 +1,6 @@
 /* ============================================================================
  * ANXIN.ONLINE — DESIGN SYSTEM & STYLES
- * Phong cách: Quán Cơm Tình Thương / Buy Me a Phở (Warm Paper + MoMo Magenta)
+ * Phong cách: Buy Me a Phở (Warm Paper + MoMo Magenta)
  * ============================================================================ */
 
 :root {
@@ -1461,6 +1461,114 @@ body.has-tray-bar {
   grid-column: 1 / -1;
 }
 
+.qr-legal-note {
+  width: 100%;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.qr-legal-note strong {
+  color: var(--ink);
+}
+
+.qr-legal-note a {
+  color: var(--momo);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-all;
+}
+
+.link-inline {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--momo);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.link-inline:hover {
+  color: var(--momo-bright);
+}
+
+.modal-backdrop--legal {
+  z-index: 120;
+}
+
+.modal--legal {
+  max-width: 680px;
+}
+
+.legal-modal__body {
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.legal-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.legal-section h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.legal-section p {
+  margin: 0 0 8px;
+}
+
+.legal-section p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-section ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.legal-section a {
+  color: var(--momo);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-word;
+}
+
+.legal-section code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--bg-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+  color: var(--ink);
+}
+
+.legal-section__ref {
+  font-size: 12.5px;
+  color: var(--ink-subtle);
+}
+
 .qr-payload-debug {
   width: 100%;
   font-size: 11.5px;
@@ -1514,34 +1622,125 @@ body.has-tray-bar {
  * -------------------------------------------------------------------------- */
 .site-footer {
   border-top: 1px solid var(--border);
-  padding: 28px 0 40px;
+  padding: 28px 0 42px;
   color: var(--ink-muted);
   font-size: 13.5px;
 }
 
 .site-footer__inner {
   display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.site-footer__top {
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px 16px;
   flex-wrap: wrap;
 }
 
 .footer-links {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px 16px;
   flex-wrap: wrap;
 }
 
-.footer-links a {
+.footer-links a,
+.footer-link-btn {
   text-decoration: none;
   font-weight: 600;
   color: var(--ink-muted);
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+  cursor: pointer;
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-link-btn:hover {
   color: var(--momo);
+}
+
+.footer-owner-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 15px;
+  font-size: 13px;
+}
+
+.footer-owner-bar__item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.footer-owner-bar strong {
+  color: var(--ink);
+}
+
+.footer-email-link {
+  color: var(--momo);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.footer-email-link:hover {
+  text-decoration: underline;
+}
+
+.footer-disclaimer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.footer-disclaimer p {
+  margin: 0 0 8px;
+}
+
+.footer-disclaimer p:last-child {
+  margin-bottom: 0;
+}
+
+.footer-disclaimer__title {
+  color: var(--ink);
+  margin-top: 4px;
+  margin-bottom: 4px !important;
+}
+
+.footer-disclaimer a {
+  color: var(--momo);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-all;
+}
+
+.footer-disclaimer code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  background: var(--bg-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+  color: var(--ink);
 }
 
 /* ----------------------------------------------------------------------------
@@ -1797,6 +1996,18 @@ body.has-tray-bar {
   .tray-bar__actions {
     width: 100%;
     justify-content: flex-end;
+  }
+
+  .footer-owner-bar {
+    padding: 10px 12px;
+  }
+
+  .footer-disclaimer {
+    padding: 14px;
+  }
+
+  .legal-modal__body {
+    padding: 14px;
   }
 }
 

@@ -1,4 +1,5 @@
-# Biến môi trường ghi đè chỉ dùng cục bộ (nếu sau này có key bí mật)
+# Biến môi trường cục bộ (không commit lên Git)
+.env
 .env.local
 .env.*.local
 

@@ -18,6 +18,9 @@ MOMO_VIETQR_BASE=
 MOMO_DEFAULT_MODE=auto
 MOMO_MESSAGE_PREFIX=AnXin
 MOMO_STRIP_DIACRITICS=false
+SITE_OWNER_NAME=NGUYEN VAN A
+SITE_CONTACT_EMAIL=your-email@example.com
+SITE_TAGLINE=Trang ủng hộ cá nhân vui vẻ · Không bán hàng, không từ thiện
 ```
 
 - **Chỉ điền `MOMO_PHONE` + `MOMO_ACCOUNT_NAME`**: website tự tạo **QR MoMo cá nhân (`2|99|...|transfer_myqr`)** — quét bằng app MoMo sẽ điền sẵn đúng số tiền & lời nhắn.
@@ -52,14 +55,32 @@ Mở `config.js` và sửa mảng `foods`. Mỗi món có thể có nhiều `opt
 
 ## 🚀 4. Deploy lên domain `anxin.online`
 
-### Cloudflare Pages (khuyên dùng — miễn phí, siêu nhanh tại Việt Nam)
+### VPS với Docker + NPMplus (khuyên dùng khi tự host)
+1. Kéo dự án về VPS (ví dụ `/opt/anxin-online`). Nếu muốn tùy chỉnh biến môi trường, tạo file `.env` (theo `.env.example`) rồi chạy:
+   ```bash
+   # Nếu VPS có Node.js:
+   npm run build
+   # Hoặc dùng Docker (không cần cài Node.js):
+   docker run --rm -v "$PWD:/app" -w /app node:22-alpine npm run build
+   ```
+2. Khởi chạy container Nginx siêu nhẹ (chỉ mount đúng các file public, không lộ `.env` hay `setup.html`):
+   ```bash
+   docker compose up -d
+   ```
+3. Trên giao diện quản trị **NPMplus → Proxy Hosts → Add Proxy Host**:
+   - **Domain Names:** `anxin.online`
+   - **Scheme:** `http` · **Forward Hostname / IP:** `127.0.0.1` · **Forward Port:** `8088` *(khi NPMplus dùng `network_mode: host`)*
+   - **SSL:** Request a new SSL Certificate (Let's Encrypt) → bật **Force SSL**, **HTTP/2 Support**, **HSTS Enabled**.
+
+### Cloudflare Pages (miễn phí, siêu nhanh tại Việt Nam)
 1. Push dự án lên GitHub (file `.env` đã nằm trong `.gitignore`, không bị lộ).
 2. Vào **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
 3. Cấu hình build:
    - **Build command:** `npm run build`
    - **Build output directory:** `.` (thư mục gốc)
-4. Vào **Settings → Environment variables**, thêm các biến `MOMO_PHONE`, `MOMO_ACCOUNT_NAME`, `MOMO_VIETQR_BASE`... (y hệt trong `.env.example`).
+4. Vào **Settings → Environment variables**, thêm các biến `MOMO_PHONE`, `MOMO_ACCOUNT_NAME`, `MOMO_VIETQR_BASE`, `SITE_OWNER_NAME`, `SITE_CONTACT_EMAIL`... (y hệt trong `.env.example`).
 5. Gắn Custom Domain `anxin.online`.
+*(Ghi chú: Dự án hiện giữ tracking `env-config.js` để hỗ trợ deploy tĩnh trực tiếp như GitHub Pages không cần bước build; nếu bạn deploy qua Cloudflare Pages / Vercel có chạy `npm run build`, có thể tự bỏ tracking `env-config.js` nếu muốn.)*
 
 ### Upload tĩnh trực tiếp (không cần Git/CI)
 1. Điền thông tin vào `.env` trên máy bạn.
@@ -79,6 +100,9 @@ AnXinOnline/
 ├── index.html            # Trang chủ anxin.online
 ├── setup.html            # Công cụ local giải mã ảnh QR MoMo -> xuất cấu hình `.env`
 ├── config.js             # Đọc biến từ `env-config.js` + cấu hình thực đơn & options
+├── compose.yaml          # Chạy container nginx:alpine tối giản cho VPS + NPMplus
+├── nginx.conf            # Cấu hình Nginx production (cache + security headers + chặn file nội bộ)
+├── THIRD-PARTY-LICENSES.txt # Thông tin bản quyền & giấy phép thư viện mã nguồn mở (jsQR, qrcode-generator)
 ├── CNAME                 # anxin.online
 ├── scripts/
 │   ├── build-env.js      # Đọc `.env` + `process.env` -> xuất `env-config.js`
@@ -93,3 +117,11 @@ AnXinOnline/
     ├── favicon.svg
     └── foods/            # 12 ảnh món ăn Việt Nam đã kiểm chứng
 ```
+
+---
+
+## ⚖️ 5. Lưu ý pháp lý & vận hành tại Việt Nam
+
+- **Thông báo sử dụng tên miền quốc tế:** Theo Nghị định 147/2024/NĐ-CP, chủ trang cần thực hiện thông báo việc sử dụng tên miền quốc tế `anxin.online` tại Cổng thông tin quản lý tên miền quốc tế của Bộ TT&TT (`https://thongbaotenmien.vn`) trước khi vận hành chính thức.
+- **Bản quyền hình ảnh:** Trước khi đưa vào vận hành công khai, chủ trang cần xác minh nguồn gốc và quyền sử dụng hợp pháp đối với toàn bộ 12 ảnh món ăn trong thư mục `assets/foods/` (hoặc thay bằng ảnh tự chụp / ảnh có giấy phép thương mại miễn phí rõ ràng).
+

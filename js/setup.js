@@ -33,6 +33,10 @@
     toast: $("toast")
   };
 
+  const isLocalHost =
+    window.location.protocol === "file:" ||
+    /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(window.location.hostname || "");
+
   let activeTestMode = "momo_native";
   let toastTimer = null;
 
@@ -55,6 +59,21 @@
   }
 
   function loadFromCurrentConfig() {
+    if (!isLocalHost) {
+      els.phone.value = "";
+      els.name.value = "";
+      els.momoLink.value = "";
+      els.vietQrBase.value = "";
+      els.prefix.value = "AnXin";
+      activeTestMode = "momo_native";
+      showDecodeStatus(
+        true,
+        "ℹ️ Trang đang mở ngoài môi trường local nên không tự nạp cấu hình <code>.env</code> của chủ trang. Bạn vẫn có thể thả ảnh QR của riêng mình để giải mã cục bộ ngay trên trình duyệt."
+      );
+      refreshAll();
+      return;
+    }
+
     const m = (CFG && CFG.momo) || {};
     els.phone.value = m.phone || "";
     els.name.value = m.accountName || "";

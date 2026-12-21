@@ -94,6 +94,16 @@
     btnCopyOwnerPhone: $("btn-copy-owner-phone"),
     footerBrand: $("footer-brand"),
     footerTagline: $("footer-tagline"),
+    footerOwnerName: $("footer-owner-name"),
+    footerContactEmail: $("footer-contact-email"),
+    footerDisclaimerEmail: $("footer-disclaimer-email"),
+    btnCopyContactEmail: $("btn-copy-contact-email"),
+    qrLegalOwner: $("qr-legal-owner"),
+    qrLegalEmail: $("qr-legal-email"),
+    legalModalBackdrop: $("legal-modal-backdrop"),
+    legalModalCloseBtn: $("legal-modal-close-btn"),
+    legalOwnerName: $("legal-owner-name"),
+    legalContactEmail: $("legal-contact-email"),
 
     categoryPills: $("category-pills"),
     searchInput: $("search-input"),
@@ -250,6 +260,20 @@
     els.footerBrand.textContent = s.brandName + " (" + s.domain + ")";
     els.footerTagline.textContent = s.tagline;
 
+    const ownerNameText = s.ownerDisplayName || "CAO THÀNH LỢI";
+    const contactEmail = s.contactEmail || "cthanhlo2705@gmail.com";
+    const mailtoHref = "mailto:" + contactEmail;
+
+    if (els.footerOwnerName) els.footerOwnerName.textContent = ownerNameText;
+    if (els.qrLegalOwner) els.qrLegalOwner.textContent = ownerNameText;
+    if (els.legalOwnerName) els.legalOwnerName.textContent = ownerNameText;
+
+    [els.footerContactEmail, els.footerDisclaimerEmail, els.qrLegalEmail, els.legalContactEmail].forEach(function (linkEl) {
+      if (!linkEl) return;
+      linkEl.textContent = contactEmail;
+      linkEl.href = mailtoHref;
+    });
+
     if (hasPhone) {
       els.ownerMomoPreview.textContent = cleanMomoPhone;
       els.btnCopyOwnerPhone.hidden = false;
@@ -274,7 +298,7 @@
       els.ownerAvatar.textContent = s.ownerAvatar || "🥺";
     }
 
-    els.modalReceiverName.textContent = m.accountName || "Chủ quán";
+    els.modalReceiverName.textContent = m.accountName || s.ownerDisplayName || "CAO THANH LOI";
     if (hasPhone) {
       els.modalReceiverAccountLabel.textContent = "SĐT MoMo";
       els.modalReceiverPhone.textContent = cleanMomoPhone;
@@ -668,8 +692,8 @@
 
     els.qrModeNote.textContent =
       state.qrMode === "vietqr"
-        ? "QR Đa năng: Quét bằng MoMo & mọi app Ngân hàng (tự điền đúng tiền món)"
-        : "QR MoMo: Mở app MoMo → Quét mã (tự điền đúng tiền món & lời nhắn)";
+        ? "QR Đa năng: Quét bằng MoMo & mọi app Ngân hàng (tự điền sẵn số tiền ủng hộ)"
+        : "QR MoMo: Mở app MoMo → Quét mã (tự điền sẵn số tiền ủng hộ & lời nhắn)";
 
     els.qtyChips.querySelectorAll(".chip").forEach(function (btn) {
       btn.classList.toggle("is-active", Number(btn.dataset.qty) === state.qty);
@@ -794,7 +818,7 @@
 
     els.modalThumbWrap.textContent = "🍽️";
     els.modalDishTitle.textContent = "🍽️ Mâm món ăn bạn đã chọn";
-    els.modalDishSubtitle.textContent = "Tổng tiền chuyển khoản tự động cộng đúng theo các món trong mâm";
+    els.modalDishSubtitle.textContent = "Mức ủng hộ tự động cộng theo các món tượng trưng trong mâm";
 
     els.singleDishControls.hidden = true;
     els.trayItemsControls.hidden = false;
@@ -805,18 +829,42 @@
     showModal();
   }
 
+  function syncBodyScrollLock() {
+    const qrOpen = els.modalBackdrop && els.modalBackdrop.classList.contains("is-open");
+    const legalOpen = els.legalModalBackdrop && els.legalModalBackdrop.classList.contains("is-open");
+    document.body.style.overflow = qrOpen || legalOpen ? "hidden" : "";
+  }
+
   function showModal() {
     updateQrDisplay();
     els.modalBackdrop.classList.add("is-open");
     els.modalBackdrop.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+    syncBodyScrollLock();
     els.modalCloseBtn.focus();
   }
 
   function closeModal() {
     els.modalBackdrop.classList.remove("is-open");
     els.modalBackdrop.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
+    syncBodyScrollLock();
+  }
+
+  function openLegalModal() {
+    if (!els.legalModalBackdrop) return;
+    els.legalModalBackdrop.classList.add("is-open");
+    els.legalModalBackdrop.setAttribute("aria-hidden", "false");
+    syncBodyScrollLock();
+    if (els.legalModalCloseBtn) els.legalModalCloseBtn.focus();
+  }
+
+  function closeLegalModal() {
+    if (!els.legalModalBackdrop) return;
+    els.legalModalBackdrop.classList.remove("is-open");
+    els.legalModalBackdrop.setAttribute("aria-hidden", "true");
+    syncBodyScrollLock();
+    if (els.modalBackdrop && els.modalBackdrop.classList.contains("is-open")) {
+      els.modalCloseBtn.focus();
+    }
   }
 
   // --------------------------------------------------------------------------
@@ -992,13 +1040,40 @@
       copyToClipboard(QR.sanitizePhone(CFG.momo.phone), "📋 Đã copy SĐT MoMo!");
     });
 
+    if (els.btnCopyContactEmail) {
+      els.btnCopyContactEmail.addEventListener("click", function () {
+        const email = CFG.site.contactEmail || "cthanhlo2705@gmail.com";
+        copyToClipboard(email, "📋 Đã copy email liên hệ!");
+      });
+    }
+
+    // Legal modal triggers
+    document.addEventListener("click", function (e) {
+      const trigger = e.target.closest("[data-open-legal]");
+      if (!trigger) return;
+      e.preventDefault();
+      openLegalModal();
+    });
+
+    if (els.legalModalCloseBtn) {
+      els.legalModalCloseBtn.addEventListener("click", closeLegalModal);
+    }
+    if (els.legalModalBackdrop) {
+      els.legalModalBackdrop.addEventListener("click", function (e) {
+        if (e.target === els.legalModalBackdrop) closeLegalModal();
+      });
+    }
+
     // Modal close
     els.modalCloseBtn.addEventListener("click", closeModal);
     els.modalBackdrop.addEventListener("click", function (e) {
       if (e.target === els.modalBackdrop) closeModal();
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && els.modalBackdrop.classList.contains("is-open")) {
+      if (e.key !== "Escape") return;
+      if (els.legalModalBackdrop && els.legalModalBackdrop.classList.contains("is-open")) {
+        closeLegalModal();
+      } else if (els.modalBackdrop.classList.contains("is-open")) {
         closeModal();
       }
     });

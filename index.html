@@ -11,7 +11,7 @@
   <meta property="og:title" content="Ăn Xin Online — Mời tôi một bữa qua QR MoMo" />
   <meta
     property="og:description"
-    content="Thực đơn cứu đói chính chủ: từ trà đá 5k đến tôm hùm 500k. Chọn món là có ngay QR MoMo điền sẵn số tiền & lời nhắn!"
+    content="Thực đơn ủng hộ tượng trưng vui vẻ của Cao Thành Lợi: chọn món từ trà đá 5k đến tôm hùm 500k để tạo nhanh mã QR MoMo / VietQR điền sẵn số tiền & lời nhắn!"
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://anxin.online/" />
@@ -69,12 +69,12 @@
             </div>
           </div>
 
-          <aside class="owner-box" aria-label="Thông tin chủ quán">
+          <aside class="owner-box" aria-label="Thông tin chủ trang">
             <div class="owner-box__top">
               <div class="owner-avatar" id="owner-avatar">🥺</div>
               <div>
-                <div class="owner-meta__name" id="owner-name">Chủ quán Ăn Xin Online</div>
-                <div class="owner-meta__role" id="owner-role">Đam mê đồ ăn ngon</div>
+                <div class="owner-meta__name" id="owner-name">CAO THÀNH LỢI</div>
+                <div class="owner-meta__role" id="owner-role">Đam mê đồ ăn ngon · Trang ủng hộ cá nhân</div>
               </div>
             </div>
 
@@ -89,7 +89,7 @@
               </div>
               <div class="stat-chip">
                 <span class="stat-chip__val" id="stat-mode-label">MoMo QR</span>
-                <span class="stat-chip__label">Đúng giá món</span>
+                <span class="stat-chip__label">Tự điền số tiền</span>
               </div>
             </div>
 
@@ -141,7 +141,7 @@
         <span class="tray-bar__badge" id="tray-count-pill">0 món</span>
         <div>
           <div class="tray-bar__title" id="tray-items-summary">Mâm đang chọn</div>
-          <div class="tray-bar__total">Tổng tiền tự tính: <strong id="tray-total-amount">0đ</strong></div>
+          <div class="tray-bar__total">Mức ủng hộ dự kiến: <strong id="tray-total-amount">0đ</strong></div>
         </div>
       </div>
       <div class="tray-bar__actions">
@@ -156,12 +156,48 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <div>
-        <strong id="footer-brand">Ăn Xin Online</strong> · <span id="footer-tagline">Quỹ cứu đói chính chủ</span>
+      <div class="site-footer__top">
+        <div>
+          <strong id="footer-brand">Ăn Xin Online (anxin.online)</strong> ·
+          <span id="footer-tagline">Trang ủng hộ cá nhân vui vẻ · Không bán hàng, không từ thiện</span>
+        </div>
+        <div class="footer-links">
+          <a href="#thuc-don">🍜 Thực đơn</a>
+          <a href="#top">↑ Lên đầu trang</a>
+          <button type="button" class="footer-link-btn" data-open-legal>🛡️ Quyền riêng tư &amp; Miễn trừ</button>
+          <a href="THIRD-PARTY-LICENSES.txt" target="_blank" rel="noopener noreferrer">📄 Giấy phép mã nguồn mở</a>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="#thuc-don">🍜 Thực đơn</a>
-        <a href="#top">↑ Lên đầu trang</a>
+
+      <div class="footer-owner-bar">
+        <div class="footer-owner-bar__item">
+          <span>Chủ trang:</span>
+          <strong id="footer-owner-name">CAO THÀNH LỢI</strong>
+        </div>
+        <div class="footer-owner-bar__item">
+          <span>Liên hệ (hỗ trợ chuyển nhầm / quyền riêng tư / bản quyền):</span>
+          <a id="footer-contact-email" class="footer-email-link" href="mailto:cthanhlo2705@gmail.com">cthanhlo2705@gmail.com</a>
+          <button id="btn-copy-contact-email" class="copy-mini" type="button">Copy email</button>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <p class="footer-disclaimer__title"><strong>Tuyên bố miễn trừ trách nhiệm:</strong></p>
+        <p>
+          <code>anxin.online</code> là trang web cá nhân mang tính giải trí và nhận ủng hộ tự nguyện (tặng cho dân sự kiểu
+          <em>"Buy Me a Coffee"</em>). Website <strong>KHÔNG kinh doanh, KHÔNG bán đồ ăn, KHÔNG giao hàng và KHÔNG cung cấp bất kỳ hàng hóa hay dịch vụ thương mại nào</strong>.
+          Danh sách món ăn và số tiền hiển thị chỉ mang tính tượng trưng vui vẻ.
+        </p>
+        <p>
+          Trang web <strong>KHÔNG phải quỹ từ thiện</strong>, không thực hiện vận động hay tiếp nhận đóng góp cứu trợ xã hội theo Nghị định 93/2021/NĐ-CP.
+          Mọi giao dịch ủng hộ đều hoàn toàn tự nguyện và <strong>không hoàn lại</strong>. Trường hợp chuyển khoản nhầm số tiền hoặc cần hỗ trợ, vui lòng liên hệ
+          <a id="footer-disclaimer-email" href="mailto:cthanhlo2705@gmail.com">cthanhlo2705@gmail.com</a> kèm biên lai giao dịch để được đối soát.
+        </p>
+        <p class="footer-disclaimer__title"><strong>Miễn trừ liên kết thương hiệu:</strong></p>
+        <p>
+          Đây là dự án cá nhân độc lập, <strong>không trực thuộc, không được tài trợ, xác nhận hay liên kết chính thức với MoMo (Công ty Cổ phần Dịch vụ Di động Trực tuyến – M_Service) hoặc NAPAS / VietQR</strong>.
+          Mọi tên thương hiệu và nhãn hiệu được nhắc đến đều thuộc quyền sở hữu của các chủ sở hữu tương ứng.
+        </p>
       </div>
     </div>
   </footer>
@@ -226,7 +262,7 @@
           <!-- Tóm tắt số tiền cố định theo option đã chọn (Read-only) -->
           <div class="total-locked-box">
             <div>
-              <div class="total-locked-box__label">Tổng tiền theo lựa chọn món</div>
+              <div class="total-locked-box__label">Mức ủng hộ theo lựa chọn tượng trưng</div>
               <div class="total-locked-box__detail" id="total-breakdown-text">1 × Tô tái chín</div>
             </div>
             <div class="total-locked-box__price" id="total-locked-price">60.000đ</div>
@@ -255,14 +291,14 @@
               id="input-message"
               class="textarea"
               maxlength="80"
-              placeholder="Nhập lời nhắn gửi chủ web..."
+              placeholder="Nhập lời nhắn gửi chủ trang..."
             ></textarea>
           </div>
 
           <div class="receiver-card">
             <div class="receiver-card__row">
               <span class="receiver-card__label">Người nhận</span>
-              <span class="receiver-card__value" id="modal-receiver-name">NGUYEN VAN A</span>
+              <span class="receiver-card__value" id="modal-receiver-name">CAO THANH LOI</span>
             </div>
             <div class="receiver-card__row">
               <span class="receiver-card__label" id="modal-receiver-account-label">SĐT MoMo</span>
@@ -296,7 +332,7 @@
           </div>
 
           <div class="qr-stage">
-            <canvas id="qr-canvas" width="280" height="280" aria-label="Mã QR thanh toán MoMo"></canvas>
+            <canvas id="qr-canvas" width="280" height="280" aria-label="Mã QR ủng hộ qua MoMo hoặc VietQR"></canvas>
           </div>
 
           <div class="qr-summary">
@@ -318,11 +354,93 @@
             </button>
           </div>
 
+          <div class="qr-legal-note">
+            <strong>Lưu ý:</strong> Đây là khoản <strong>ủng hộ cá nhân tự nguyện</strong> cho
+            <strong><span id="qr-legal-owner">CAO THÀNH LỢI</span></strong> — không bán đồ ăn, không giao hàng, không phải quỹ từ thiện.
+            Vui lòng kiểm tra đúng tên người nhận &amp; số tiền trên app trước khi xác nhận. Tiền tặng cho không hoàn lại; nếu chuyển nhầm hãy liên hệ
+            <a id="qr-legal-email" href="mailto:cthanhlo2705@gmail.com">cthanhlo2705@gmail.com</a>. ·
+            <button type="button" class="link-inline" data-open-legal>Xem Quyền riêng tư &amp; Điều khoản</button>
+          </div>
+
           <details class="qr-payload-debug">
             <summary>Xem chuỗi dữ liệu QR (kiểm tra kỹ thuật)</summary>
             <code id="qr-raw-preview"></code>
           </details>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Quyền riêng tư, Miễn trừ & Điều khoản -->
+  <div id="legal-modal-backdrop" class="modal-backdrop modal-backdrop--legal" aria-hidden="true">
+    <div class="modal modal--legal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+      <div class="modal__header">
+        <div class="modal__dish-head">
+          <div class="modal__thumb" aria-hidden="true">🛡️</div>
+          <div>
+            <h2 id="legal-modal-title" class="modal__title">🛡️ Quyền riêng tư, Miễn trừ &amp; Điều khoản</h2>
+            <p class="modal__subtitle">Thông tin minh bạch về anxin.online</p>
+          </div>
+        </div>
+        <button id="legal-modal-close-btn" class="modal__close" type="button" aria-label="Đóng cửa sổ quyền riêng tư">✕</button>
+      </div>
+
+      <div class="legal-modal__body">
+        <section class="legal-section">
+          <h3>1. Bản chất trang web &amp; Miễn trừ trách nhiệm</h3>
+          <p>
+            <code>anxin.online</code> là trang web cá nhân mang tính giải trí, cho phép tạo nhanh mã QR ủng hộ tự nguyện (tặng cho dân sự).
+            Trang web <strong>không bán đồ ăn, không giao hàng, không hoạt động thương mại điện tử</strong> và <strong>không phải quỹ từ thiện</strong> hay tiếp nhận đóng góp cứu trợ theo Nghị định 93/2021/NĐ-CP.
+          </p>
+          <p>
+            Mọi khoản ủng hộ đều hoàn toàn tự nguyện và không hoàn lại. Bạn vui lòng kiểm tra kỹ tên người nhận và số tiền hiển thị trên ứng dụng ngân hàng hoặc MoMo trước khi xác nhận giao dịch.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h3>2. Chính sách bảo vệ dữ liệu cá nhân</h3>
+          <p class="legal-section__ref">
+            <em>Tham chiếu Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 &amp; Nghị định 356/2025/NĐ-CP.</em>
+          </p>
+          <ul>
+            <li>
+              Website tĩnh hoạt động 100% trên trình duyệt (client-side): <strong>không thu thập, không lưu trữ cơ sở dữ liệu người dùng, không dùng cookie theo dõi, không tích hợp Google Analytics hay công cụ quảng cáo</strong>.
+            </li>
+            <li>
+              Tên/biệt danh và lời nhắn bạn nhập chỉ được xử lý tạm thời ngay trên trình duyệt để tạo mã QR và sẽ mất khi đóng hoặc tải lại trang.
+            </li>
+            <li>
+              Website có tải phông chữ từ <strong>Google Fonts</strong> và phục vụ nội dung qua hạ tầng lưu trữ tĩnh; các nhà cung cấp này có thể ghi nhận địa chỉ IP kết nối theo chính sách riêng của họ.
+            </li>
+            <li>
+              Giao dịch chuyển khoản diễn ra trực tiếp trên ứng dụng ngân hàng hoặc MoMo của bạn; website không truy cập hay lưu thông tin thẻ/tài khoản. Thông tin hiển thị trong lịch sử nhận tiền của chủ trang chỉ được sử dụng cho mục đích cá nhân và hỗ trợ đối soát chuyển nhầm, không chia sẻ hay công khai cho bên thứ ba trái phép.
+            </li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h3>3. Quyền sở hữu trí tuệ &amp; Miễn trừ thương hiệu</h3>
+          <ul>
+            <li>
+              Đây là dự án cá nhân độc lập, <strong>không liên kết, không trực thuộc, không được tài trợ hay xác nhận bởi MoMo (M_Service) hoặc NAPAS / VietQR</strong>.
+            </li>
+            <li>
+              Dự án sử dụng các thư viện mã nguồn mở <code>jsQR</code> (Apache-2.0) và <code>qrcode-generator</code> (MIT) — xem toàn văn giấy phép tại
+              <a href="THIRD-PARTY-LICENSES.txt" target="_blank" rel="noopener noreferrer">THIRD-PARTY-LICENSES.txt</a>.
+            </li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h3>4. Thông tin chủ trang &amp; Kênh liên hệ</h3>
+          <p>
+            Chủ trang: <strong id="legal-owner-name">CAO THÀNH LỢI</strong>
+          </p>
+          <p>
+            Email liên hệ thực hiện quyền của chủ thể dữ liệu, hỗ trợ chuyển khoản nhầm hoặc phản hồi bản quyền:
+            <strong><a id="legal-contact-email" href="mailto:cthanhlo2705@gmail.com">cthanhlo2705@gmail.com</a></strong>.
+          </p>
+        </section>
       </div>
     </div>
   </div>

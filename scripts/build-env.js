@@ -33,7 +33,8 @@ const PUBLIC_KEYS = [
   "SITE_BIO",
   "SITE_OWNER_AVATAR",
   "SITE_OWNER_NAME",
-  "SITE_OWNER_ROLE"
+  "SITE_OWNER_ROLE",
+  "SITE_CONTACT_EMAIL"
 ];
 
 function parseDotEnv(content) {

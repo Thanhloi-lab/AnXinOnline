@@ -48,7 +48,7 @@
     site: {
       domain: envStr("SITE_DOMAIN", "anxin.online"),
       brandName: envStr("SITE_BRAND_NAME", "Ăn Xin Online"),
-      tagline: envStr("SITE_TAGLINE", "Quỹ cứu đói chính chủ · Minh bạch từng tô phở"),
+      tagline: envStr("SITE_TAGLINE", "Trang ủng hộ cá nhân vui vẻ · Không bán hàng, không từ thiện"),
       statusBadge: envStr("SITE_STATUS_BADGE", "Đang hơi đói bụng 🍜"),
       headline: envStr(
         "SITE_HEADLINE",
@@ -56,13 +56,14 @@
       ),
       bio: envStr(
         "SITE_BIO",
-        "Chào đại gia ghé thăm anxin.online! Chỉ cần chọn món ăn hoặc ghép mâm bên dưới — số tiền và lời nhắn sẽ được tự động gắn sẵn vào mã QR MoMo theo đúng lựa chọn của bạn."
+        "Chào bạn ghé thăm trang ủng hộ cá nhân của Cao Thành Lợi tại anxin.online! Chọn một món ăn tượng trưng hoặc ghép mâm bên dưới để tạo nhanh mã QR MoMo / VietQR điền sẵn số tiền và lời nhắn — hoàn toàn tự nguyện, không bán hay giao đồ ăn."
       ),
       ownerAvatar: envStr("SITE_OWNER_AVATAR", "🥺"),
-      ownerDisplayName: envStr("SITE_OWNER_NAME", "Chủ quán Ăn Xin Online"),
-      ownerRole: envStr("SITE_OWNER_ROLE", "Đam mê đồ ăn ngon · Hay quên ăn sáng"),
+      ownerDisplayName: envStr("SITE_OWNER_NAME", "CAO THÀNH LỢI"),
+      ownerRole: envStr("SITE_OWNER_ROLE", "Đam mê đồ ăn ngon · Trang ủng hộ cá nhân"),
+      contactEmail: envStr("SITE_CONTACT_EMAIL", "cthanhlo2705@gmail.com"),
       celebrationFallback:
-        "Đa tạ tấm lòng vàng của đại gia! Chủ web xin khắc cốt ghi tâm và đi nạp năng lượng ngay đây ❤️"
+        "Đa tạ tấm lòng của bạn! Chủ trang xin cảm ơn rất nhiều và đi nạp năng lượng ngay đây ❤️"
     },
 
     // ------------------------------------------------------------------------
@@ -248,7 +249,7 @@
         image: "assets/foods/bun-dau.jpg",
         description: "Mẹt đầy đủ đậu rán giòn, thịt luộc, nem rán, chả cốm (tặng kèm kẹo cao su).",
         defaultMessage: "Moi 1 met bun dau mam tom",
-        thankYouNote: "Mẹt bún đậu quá đỉnh! Chủ web xin đánh chén sạch không chừa miếng nào 🍱😆",
+        thankYouNote: "Mẹt bún đậu quá đỉnh! Chủ trang xin đánh chén sạch không chừa miếng nào 🍱😆",
         options: [
           { id: "1-nguoi", label: "Mẹt 1 người", price: 95000, msg: "met bun dau mam tom" },
           { id: "2-nguoi", label: "Mẹt lớn 2 người", price: 165000, msg: "met bun dau mam tom lon" }
@@ -265,7 +266,7 @@
         image: "assets/foods/lau-thai.jpg",
         description: "Nồi lẩu chua cay nghi ngút khói, tôm mực tươi rói ấm lòng ngày mưa.",
         defaultMessage: "Tai tro 1 noi lau Thai hai san",
-        thankYouNote: "Ái chà nồi lẩu quá xịn! Bạn chính thức là nhà tài trợ vàng của quán 🍲👑",
+        thankYouNote: "Ái chà nồi lẩu quá xịn! Bạn chính thức là nhà tài trợ vàng hôm nay 🍲👑",
         options: [
           { id: "nho", label: "Nồi nhỏ (1-2 người)", price: 249000, msg: "noi lau Thai hai san" },
           { id: "lon", label: "Nồi lớn full hải sản", price: 399000, msg: "noi lau Thai full hai san" }
@@ -280,9 +281,9 @@
         emoji: "🦞",
         badge: "Đại gia VIP",
         image: "assets/foods/tom-hum.jpg",
-        description: "Đỉnh cao hào phóng! Mời món này chủ web xin ghi tên vào bảng vàng ân nhân.",
+        description: "Đỉnh cao hào phóng! Mức ủng hộ tượng trưng cao nhất — chủ trang xin gửi ngàn lời cảm ơn chân thành.",
         defaultMessage: "Dai gia moi 1 phan tom hum nuong pho mai",
-        thankYouNote: "TRỜI ĐẤT ƠI! ĐẠI GIA ĐÂY RỒI!! Xin nhận của chủ web một lạy cảm tạ 🦞🏆🎉",
+        thankYouNote: "TRỜI ĐẤT ƠI! ĐẠI GIA ĐÂY RỒI!! Xin nhận của chủ trang một lạy cảm tạ 🦞🏆🎉",
         options: [
           { id: "1-con", label: "1 phần nướng phô mai", price: 500000, msg: "phan tom hum nuong pho mai" },
           { id: "vip", label: "Set tiệc VIP 2 con", price: 950000, msg: "set tom hum VIP" }

@@ -28,7 +28,8 @@ const MIME_TYPES = {
   ".jpeg": "image/jpeg",
   ".png": "image/png",
   ".webp": "image/webp",
-  ".ico": "image/x-icon"
+  ".ico": "image/x-icon",
+  ".txt": "text/plain; charset=utf-8"
 };
 
 // Sinh sẵn env-config.js một lần khi khởi chạy

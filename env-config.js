@@ -10,8 +10,10 @@ window.ANXIN_ENV = {
   "MOMO_STRIP_DIACRITICS": "false",
   "SITE_DOMAIN": "anxin.online",
   "SITE_BRAND_NAME": "Ăn Xin Online",
+  "SITE_TAGLINE": "Trang ủng hộ cá nhân vui vẻ · Không bán hàng, không từ thiện",
   "SITE_STATUS_BADGE": "Mình đang hơi đói bụng",
   "SITE_OWNER_AVATAR": "🥺",
-  "SITE_OWNER_NAME": "Chủ quán Ăn Xin Online",
-  "SITE_OWNER_ROLE": "Đam mê đồ ăn ngon · Hay quên ăn sáng"
+  "SITE_OWNER_NAME": "CAO THÀNH LỢI",
+  "SITE_OWNER_ROLE": "Đam mê đồ ăn ngon · Trang ủng hộ cá nhân",
+  "SITE_CONTACT_EMAIL": "cthanhlo2705@gmail.com"
 };
