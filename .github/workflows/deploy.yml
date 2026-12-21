@@ -1,0 +1,115 @@
+name: Deploy AnXinOnline to VPS
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "README.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-anxin-online
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify JS & Required Files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check JS syntax & required production files
+        run: |
+          for f in index.html config.js env-config.js THIRD-PARTY-LICENSES.txt nginx.conf compose.yaml; do
+            test -f "$f" || { echo "Missing required file: $f"; exit 1; }
+          done
+          node --check config.js
+          node --check env-config.js
+          node --check js/app.js
+          node --check js/qr-engine.js
+          node --check js/setup.js
+          node --check scripts/build-env.js
+          node --check scripts/dev.js
+
+  deploy:
+    name: Deploy via SSH (user anxin)
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate required secrets
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          if [ -z "$VPS_HOST" ]; then
+            echo "::error::Missing GitHub Secret: VPS_HOST"
+            exit 1
+          fi
+          if [ -z "$VPS_SSH_KEY" ]; then
+            echo "::error::Missing GitHub Secret: VPS_SSH_KEY"
+            exit 1
+          fi
+
+      - name: Deploy to VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER || 'anxin' }}
+          VPS_PORT: ${{ secrets.VPS_PORT || '22' }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          # Chuẩn hóa xuống dòng LF (tránh lỗi libcrypto khi copy key từ Windows)
+          printf '%s\n' "$VPS_SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          trap 'rm -f ~/.ssh/deploy_key' EXIT
+
+          ssh -i ~/.ssh/deploy_key \
+            -p "$VPS_PORT" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=accept-new \
+            -o ConnectTimeout=15 \
+            "${VPS_USER}@${VPS_HOST}" 'bash -s' <<'REMOTE_EOF'
+          set -euo pipefail
+
+          if [ -x /usr/local/bin/deploy-anxin.sh ]; then
+            echo "[CI/CD] Running /usr/local/bin/deploy-anxin.sh..."
+            sudo -n /usr/local/bin/deploy-anxin.sh
+          else
+            echo "[CI/CD] Running direct git pull + docker compose..."
+            APP_DIR="/opt/anxin-online"
+            cd "$APP_DIR"
+            git fetch origin main
+            git reset --hard origin/main
+            if [ -f "$APP_DIR/.env" ]; then
+              docker run --rm -v "$APP_DIR:/app" -w /app node:22-alpine npm run build
+            fi
+            chmod -R u=rwX,go=rX "$APP_DIR"
+            [ -f "$APP_DIR/.env" ] && chmod 600 "$APP_DIR/.env"
+            docker compose up -d --force-recreate
+          fi
+
+          PORT_CHECK="18088"
+          if [ -r /opt/anxin-online/.env ]; then
+            ENV_PORT=$(grep -E '^ANXIN_PORT=' /opt/anxin-online/.env | tail -n1 | cut -d= -f2 | tr -d "[:space:]\"'" || true)
+            [ -n "$ENV_PORT" ] && PORT_CHECK="$ENV_PORT"
+          fi
+
+          sleep 1
+          echo "[CI/CD] Health check http://127.0.0.1:${PORT_CHECK}..."
+          curl -fsSI "http://127.0.0.1:${PORT_CHECK}"
+          echo "[CI/CD] Deploy succeeded!"
+          REMOTE_EOF

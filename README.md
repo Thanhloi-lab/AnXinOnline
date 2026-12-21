@@ -71,6 +71,12 @@ Mở `config.js` và sửa mảng `foods`. Mỗi món có thể có nhiều `opt
    - **Domain Names:** `anxin.online`
    - **Scheme:** `http` · **Forward Hostname / IP:** `127.0.0.1` · **Forward Port:** `18088` *(khi NPMplus dùng `network_mode: host`; có thể đổi cổng qua `ANXIN_PORT`)*
    - **SSL:** Request a new SSL Certificate (Let's Encrypt) → bật **Force SSL**, **HTTP/2 Support**, **HSTS Enabled**.
+4. **CI/CD tự động qua GitHub Actions (`.github/workflows/deploy.yml`):**
+   - Vào **GitHub Repo → Settings → Secrets and variables → Actions → New repository secret**, thêm:
+     - `VPS_HOST`: IP VPS (ví dụ `213.35.121.0`)
+     - `VPS_SSH_KEY`: Private Key SSH của user `anxin`
+     - *(Tùy chọn)* `VPS_USER` (mặc định `anxin`) và `VPS_PORT` (mặc định `22`)
+   - Mỗi lần push lên nhánh `main` (hoặc bấm **Run workflow** thủ công), Actions sẽ kiểm tra cú pháp JS rồi SSH deploy và health check `http://127.0.0.1:18088`.
 
 ### Cloudflare Pages (miễn phí, siêu nhanh tại Việt Nam)
 1. Push dự án lên GitHub (file `.env` đã nằm trong `.gitignore`, không bị lộ).
