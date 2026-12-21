@@ -261,7 +261,7 @@
     els.footerTagline.textContent = s.tagline;
 
     const ownerNameText = s.ownerDisplayName || "CAO THÀNH LỢI";
-    const contactEmail = s.contactEmail || "cthanhlo2705@gmail.com";
+    const contactEmail = s.contactEmail || "cthanhloi2705@gmail.com";
     const mailtoHref = "mailto:" + contactEmail;
 
     if (els.footerOwnerName) els.footerOwnerName.textContent = ownerNameText;
@@ -1042,7 +1042,7 @@
 
     if (els.btnCopyContactEmail) {
       els.btnCopyContactEmail.addEventListener("click", function () {
-        const email = CFG.site.contactEmail || "cthanhlo2705@gmail.com";
+        const email = CFG.site.contactEmail || "cthanhloi2705@gmail.com";
         copyToClipboard(email, "📋 Đã copy email liên hệ!");
       });
     }

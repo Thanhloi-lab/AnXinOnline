@@ -15,5 +15,5 @@ window.ANXIN_ENV = {
   "SITE_OWNER_AVATAR": "🥺",
   "SITE_OWNER_NAME": "CAO THÀNH LỢI",
   "SITE_OWNER_ROLE": "Đam mê đồ ăn ngon · Trang ủng hộ cá nhân",
-  "SITE_CONTACT_EMAIL": "cthanhlo2705@gmail.com"
+  "SITE_CONTACT_EMAIL": "cthanhloi2705@gmail.com"
 };

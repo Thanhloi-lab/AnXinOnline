@@ -61,7 +61,7 @@
       ownerAvatar: envStr("SITE_OWNER_AVATAR", "🥺"),
       ownerDisplayName: envStr("SITE_OWNER_NAME", "CAO THÀNH LỢI"),
       ownerRole: envStr("SITE_OWNER_ROLE", "Đam mê đồ ăn ngon · Trang ủng hộ cá nhân"),
-      contactEmail: envStr("SITE_CONTACT_EMAIL", "cthanhlo2705@gmail.com"),
+      contactEmail: envStr("SITE_CONTACT_EMAIL", "cthanhloi2705@gmail.com"),
       celebrationFallback:
         "Đa tạ tấm lòng của bạn! Chủ trang xin cảm ơn rất nhiều và đi nạp năng lượng ngay đây ❤️"
     },
