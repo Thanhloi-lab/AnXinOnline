@@ -69,7 +69,7 @@ Mở `config.js` và sửa mảng `foods`. Mỗi món có thể có nhiều `opt
    ```
 3. Trên giao diện quản trị **NPMplus → Proxy Hosts → Add Proxy Host**:
    - **Domain Names:** `anxin.online`
-   - **Scheme:** `http` · **Forward Hostname / IP:** `127.0.0.1` · **Forward Port:** `8088` *(khi NPMplus dùng `network_mode: host`)*
+   - **Scheme:** `http` · **Forward Hostname / IP:** `127.0.0.1` · **Forward Port:** `18088` *(khi NPMplus dùng `network_mode: host`; có thể đổi cổng qua `ANXIN_PORT`)*
    - **SSL:** Request a new SSL Certificate (Let's Encrypt) → bật **Force SSL**, **HTTP/2 Support**, **HSTS Enabled**.
 
 ### Cloudflare Pages (miễn phí, siêu nhanh tại Việt Nam)
